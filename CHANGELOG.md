@@ -7,6 +7,7 @@
 - New `theme_colors` option: the accent, secondary, clock and text colors follow the Home Assistant theme.
 - New `colon_blink` option: turn off the blinking colon.
 - Fix: the clock digits were clipped at the bottom and right edge. The gradient now covers the whole glyph.
+- Fix: keep the greeting and weather side by side on narrow cards, and wrap long greetings within the available width.
 
 ## 1.0.2
 
