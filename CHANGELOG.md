@@ -5,6 +5,7 @@
 - New `time_weight` option: the thickness of the clock digits (100–900).
 - New `weather_scale` option: the size of the temperatures and weather icons at the top, without changing the rest of the card.
 - New `theme_colors` option: the accent, secondary, clock and text colors follow the Home Assistant theme.
+- New `colon_blink` option: turn off the blinking colon.
 - Fix: the clock digits were clipped at the bottom and right edge. The gradient now covers the whole glyph.
 
 ## 1.0.2

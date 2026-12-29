@@ -117,6 +117,7 @@ tap_action:
 | `show_greeting` | boolean | `true` | Good morning, good evening… |
 | `show_date` | boolean | `true` | |
 | `show_seconds_bar` | boolean | `true` | A thin bar that fills up every minute. |
+| `colon_blink` | boolean | `true` | The colon between hours and minutes blinks every second. |
 | `clock_max_size` | pixels | `320` | Upper limit for the clock size. |
 | `time_weight` | `100`–`900` | font default | Thickness of the clock digits. Empty: `300` with Space Grotesk, `200` with other fonts. Space Grotesk has weights `300`–`700`. |
 | `calendar_entity` | entity | | A `calendar.*` entity: its events of today and tomorrow become chips. |
