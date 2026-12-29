@@ -118,6 +118,7 @@ tap_action:
 | `show_date` | boolean | `true` | |
 | `show_seconds_bar` | boolean | `true` | A thin bar that fills up every minute. |
 | `clock_max_size` | pixels | `320` | Upper limit for the clock size. |
+| `time_weight` | `100`–`900` | font default | Thickness of the clock digits. Empty: `300` with Space Grotesk, `200` with other fonts. Space Grotesk has weights `300`–`700`. |
 | `calendar_entity` | entity | | A `calendar.*` entity: its events of today and tomorrow become chips. |
 | `calendar_show_tomorrow` | boolean | `true` | |
 | `calendar_max_chips` | `1`–`12` | `4` | |
@@ -128,10 +129,12 @@ tap_action:
 | `font` | `space_grotesk`, `theme`, `custom` | `space_grotesk` | |
 | `font_family` | text | | Font name, used with `font: custom`. |
 | `text_scale` | `0.6`–`1.8` | `1` | Makes every text bigger or smaller. |
+| `weather_scale` | `0.5`–`1.5` | `1` | Size of the temperatures and weather icons at the top only, on top of `text_scale`. |
 | `min_height` | pixels | `420` | Minimum height. In a sections view the grid sets the height instead. |
 | `glass` | boolean | `true` | Glass background with blur. Off: the normal card background of your theme. |
 | `glow` | `0`–`1` | `0.5` | Glow of the clock and of the seconds bar. |
 | `border_radius` | pixels | `32` | |
+| `theme_colors` | boolean | `false` | Takes the accent, secondary, clock and text colors from your Home Assistant theme (`--primary-color`, `--accent-color`, `--primary-text-color`). Colors set on the card still win. |
 | `accent_color` | color | cyan | Clock gradient, glow and seconds bar. |
 | `secondary_color` | color | violet | End of the seconds bar. |
 | `time_color` | color | white (dark), ink (light) | Top of the clock gradient. |
