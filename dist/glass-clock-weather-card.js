@@ -448,7 +448,7 @@
     '.tint{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;z-index:-1;background:rgba(var(--gcw-bg),var(--gcw-bga))}' +
     '.top{display:flex;justify-content:space-between;align-items:flex-start;gap:calc(16px * var(--s));flex:none}' +
     '.tl{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:calc(12px * var(--s));min-width:0}' +
-    '.greet{font-size:calc(15px * var(--s));letter-spacing:.3em;text-transform:uppercase;opacity:.58;margin-top:calc(10px * var(--s))}' +
+    '.greet{font-size:calc(15px * var(--s));letter-spacing:.3em;text-transform:uppercase;opacity:.58;margin-top:calc(10px * var(--s));max-width:100%;white-space:normal;overflow-wrap:anywhere}' +
     '.chips{display:flex;flex-wrap:wrap;gap:calc(10px * var(--s))}' +
     '.chip{--c:var(--gcw-text);display:inline-flex;align-items:center;gap:calc(8px * var(--s));min-height:calc(30px * var(--s));padding:0 calc(11px * var(--s));' +
     '  border-radius:999px;font-size:calc(13px * var(--s));white-space:nowrap;background:rgba(var(--gcw-text),.07);border:1px solid rgba(var(--gcw-text),.12);color:rgba(var(--gcw-text),.88)}' +
@@ -494,8 +494,8 @@
     '.fd .b i{position:absolute;top:0;bottom:0;border-radius:4px}' +
     '.msg{grid-column:1 / -1;text-align:center;opacity:.55;font-size:calc(15px * var(--s));padding:calc(8px * var(--s)) 0}' +
     '.attr{position:absolute;right:calc(16px * var(--s));bottom:calc(5px * var(--s));font-size:calc(10px * var(--s));letter-spacing:.04em;opacity:.35;pointer-events:none}' +
-    '.gc.narrow .top{flex-direction:column;align-items:stretch}' +
-    '.gc.narrow .wnow{align-items:flex-start;margin-left:0}.gc.narrow .wrow,.gc.narrow .wd{justify-content:flex-start}' +
+    '.gc.narrow .top{flex-direction:row;align-items:flex-start;justify-content:space-between}' +
+    '.gc.narrow .wnow{align-items:flex-end;margin-left:auto}.gc.narrow .wrow,.gc.narrow .wd{justify-content:flex-end}' +
     '.gc.noweather .wnow{display:none}' +
     '[hidden]{display:none!important}' +
     'ha-card.gc.still .time .col{animation:none}' +
@@ -669,7 +669,7 @@
       // side by side when the greeting, the chips and the weather fit on one row, otherwise stacked
       card.classList.remove('narrow');
       var top = this._$('top'), tl = top.firstElementChild;
-      var stack = w < 420 * Math.max(1, scale) || tl.scrollWidth > tl.clientWidth + 1 || top.scrollWidth > top.clientWidth + 1;
+      var stack = tl.scrollWidth > tl.clientWidth + 1 || top.scrollWidth > top.clientWidth + 1;
       card.classList.toggle('narrow', stack);
       // a day needs room for "13° ▬ 23°": show only the days that fit
       var n = Math.max(1, Math.min(c.forecast_days, Math.floor((w - 56 * s) / (98 * s))));
