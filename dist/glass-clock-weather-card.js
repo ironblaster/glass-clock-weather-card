@@ -404,12 +404,12 @@
     weather_source: null, weather_entity: null, location: null, location_name: '',
     temperature_entity: null, humidity_entity: null, indoor_temperature_entity: null, indoor_label: '',
     show_details: true, temperature_decimals: 1, show_forecast: true, forecast_days: 7, complete_forecast: false,
-    time_format: 'auto', show_greeting: true, show_date: true, show_seconds_bar: true, clock_max_size: 320,
+    time_format: 'auto', show_greeting: true, show_date: true, show_seconds_bar: true, clock_max_size: 320, time_weight: null, colon_blink: true,
     calendar_entity: null, calendar_show_tomorrow: true, calendar_max_chips: 4, calendar_default_icon: 'mdi:calendar-star',
     calendar_default_color: null, calendar_types: [],
-    appearance: 'auto', font: 'space_grotesk', font_family: '', text_scale: 1, min_height: 420,
+    appearance: 'auto', font: 'space_grotesk', font_family: '', text_scale: 1, weather_scale: 1, min_height: 420,
     accent_color: null, secondary_color: null, time_color: null, indoor_color: null, text_color: null,
-    glass: true, background_color: null, background_opacity: 0.18, glow: 0.5, border_radius: 32,
+    theme_colors: false, glass: true, background_color: null, background_opacity: 0.18, glow: 0.5, border_radius: 32,
     tap_action: null, hold_action: null, double_tap_action: null
   };
   var PALETTE = {
@@ -448,7 +448,7 @@
     '.tint{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;z-index:-1;background:rgba(var(--gcw-bg),var(--gcw-bga))}' +
     '.top{display:flex;justify-content:space-between;align-items:flex-start;gap:calc(16px * var(--s));flex:none}' +
     '.tl{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:calc(12px * var(--s));min-width:0}' +
-    '.greet{font-size:calc(15px * var(--s));letter-spacing:.3em;text-transform:uppercase;opacity:.58;margin-top:calc(10px * var(--s))}' +
+    '.greet{font-size:calc(15px * var(--s));letter-spacing:.3em;text-transform:uppercase;opacity:.58;margin-top:calc(10px * var(--s));max-width:100%;white-space:normal;overflow-wrap:anywhere}' +
     '.chips{display:flex;flex-wrap:wrap;gap:calc(10px * var(--s))}' +
     '.chip{--c:var(--gcw-text);display:inline-flex;align-items:center;gap:calc(8px * var(--s));min-height:calc(30px * var(--s));padding:0 calc(11px * var(--s));' +
     '  border-radius:999px;font-size:calc(13px * var(--s));white-space:nowrap;background:rgba(var(--gcw-text),.07);border:1px solid rgba(var(--gcw-text),.12);color:rgba(var(--gcw-text),.88)}' +
@@ -462,21 +462,21 @@
     '.chip.ev.today .w{opacity:.85}' +
     '.wnow{flex:none;display:flex;flex-direction:column;align-items:flex-end;min-width:0;margin-left:auto}' +
     '.wrow{display:flex;align-items:center;gap:calc(18px * var(--s));flex-wrap:wrap;justify-content:flex-end}' +
-    '.rd{display:flex;align-items:center;gap:calc(10px * var(--s))}.rv{display:flex;flex-direction:column;align-items:flex-start}' +
+    '.rd{display:flex;align-items:center;gap:calc(10px * var(--s) * var(--gcw-ws))}.rv{display:flex;flex-direction:column;align-items:flex-start}' +
     '.sep{width:1px;align-self:stretch;margin:calc(6px * var(--s)) 0;background:linear-gradient(180deg,transparent,rgba(var(--gcw-text),.22),transparent)}' +
-    '.wic{width:calc(78px * var(--s));height:calc(78px * var(--s));flex:none}' +
-    '.hic{--mdc-icon-size:calc(46px * var(--s));width:calc(46px * var(--s));height:calc(46px * var(--s));display:inline-flex;color:rgb(var(--gcw-indoor));' +
+    '.wic{width:calc(78px * var(--s) * var(--gcw-ws));height:calc(78px * var(--s) * var(--gcw-ws));flex:none}' +
+    '.hic{--mdc-icon-size:calc(46px * var(--s) * var(--gcw-ws));width:calc(46px * var(--s) * var(--gcw-ws));height:calc(46px * var(--s) * var(--gcw-ws));display:inline-flex;color:rgb(var(--gcw-indoor));' +
     '  filter:drop-shadow(0 0 10px rgba(var(--gcw-indoor),.55))}' +
-    '.wt{font-size:calc(72px * var(--s));font-weight:300;line-height:1;letter-spacing:-.02em;white-space:nowrap}' +
+    '.wt{font-size:calc(72px * var(--s) * var(--gcw-ws));font-weight:300;line-height:1;letter-spacing:-.02em;white-space:nowrap}' +
     '.wt small{font-size:.4em;opacity:.6;vertical-align:top;margin-left:3px}' +
     '.cap{font-size:calc(16px * var(--s));opacity:.75;margin-top:3px;white-space:nowrap;max-width:calc(260px * var(--s));overflow:hidden;text-overflow:ellipsis}' +
     '.wd{display:flex;gap:calc(6px * var(--s));justify-content:flex-end;flex-wrap:wrap;margin-top:calc(8px * var(--s))}' +
     '.mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}' +
     '.time{display:flex;align-items:baseline;justify-content:center;line-height:.84;font-weight:var(--gcw-tw);letter-spacing:-.055em;' +
     '  font-variant-numeric:tabular-nums;font-size:120px;white-space:nowrap;margin-right:.04em}' +
-    '.time .g{background:linear-gradient(180deg,rgb(var(--gcw-time)) 12%,rgb(var(--gcw-time2)) 58%,rgb(var(--gcw-time3)) 100%);' +
+    '.time .g{padding:.14em .08em;margin:-.14em -.08em;background:linear-gradient(180deg,rgb(var(--gcw-time)) 12%,rgb(var(--gcw-time2)) 58%,rgb(var(--gcw-time3)) 100%);' +
     '  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 34px rgba(var(--gcw-accent),var(--gcw-ga)))}' +
-    '.time .col{margin:0 .01em;animation:gcwpulse 2s steps(1) infinite}' +
+    '.time .col{margin:-.14em -.07em;animation:gcwpulse 2s steps(1) infinite}' +
     '.time .ap{font-size:.24em;letter-spacing:.04em;margin-left:.18em;opacity:.7;-webkit-text-fill-color:currentColor;filter:none}' +
     '@keyframes gcwpulse{0%,100%{opacity:1}50%{opacity:.45}}' +
     '.date{font-size:calc(28px * var(--s));font-weight:400;opacity:.9;text-transform:capitalize;margin-top:calc(10px * var(--s));text-align:center}' +
@@ -494,10 +494,11 @@
     '.fd .b i{position:absolute;top:0;bottom:0;border-radius:4px}' +
     '.msg{grid-column:1 / -1;text-align:center;opacity:.55;font-size:calc(15px * var(--s));padding:calc(8px * var(--s)) 0}' +
     '.attr{position:absolute;right:calc(16px * var(--s));bottom:calc(5px * var(--s));font-size:calc(10px * var(--s));letter-spacing:.04em;opacity:.35;pointer-events:none}' +
-    '.gc.narrow .top{flex-direction:column;align-items:stretch}' +
-    '.gc.narrow .wnow{align-items:flex-start;margin-left:0}.gc.narrow .wrow,.gc.narrow .wd{justify-content:flex-start}' +
+    '.gc.narrow .top{flex-direction:row;align-items:flex-start;justify-content:space-between}' +
+    '.gc.narrow .wnow{align-items:flex-end;margin-left:auto}.gc.narrow .wrow,.gc.narrow .wd{justify-content:flex-end}' +
     '.gc.noweather .wnow{display:none}' +
     '[hidden]{display:none!important}' +
+    'ha-card.gc.still .time .col{animation:none}' +
     '@media (prefers-reduced-motion:reduce){.time .col{animation:none}}' +
     WCSS;
 
@@ -595,11 +596,32 @@
       return mode;
     }
 
+    // The theme's colors as "r,g,b", read through a probe element so any CSS color format works.
+    _themeColors(card) {
+      var probe = document.createElement('span'), out = {};
+      probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;visibility:hidden';
+      card.appendChild(probe);
+      var read = function (expr) {
+        probe.style.color = ''; probe.style.color = expr;
+        var m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/.exec(getComputedStyle(probe).color);
+        return m ? [m[1], m[2], m[3]].map(function (x) { return Math.round(+x); }).join(',') : null;
+      };
+      var map = { accent_color: 'var(--primary-color)', secondary_color: 'var(--accent-color, var(--primary-color))',
+        time_color: 'var(--primary-text-color)', text_color: 'var(--primary-text-color)' };
+      for (var k in map) { var v = read(map[k]); if (v) out[k] = v; }
+      card.removeChild(probe);
+      return out;
+    }
+
     _applyVars() {
       var c = this._config, card = this._$('card'); if (!card) return;
       var mode = this._palette(), P = PALETTE[mode];
-      var acc = rgb(c.accent_color, P.accent_color.join(',')), acc2 = rgb(c.secondary_color, P.secondary_color.join(','));
-      var time = rgb(c.time_color, P.time_color.join(','));
+      // theme_colors: the defaults come from the Home Assistant theme; colors set on the card still win
+      var T = c.theme_colors === true ? this._themeColors(card) : {};
+      this._tc = c.theme_colors === true ? JSON.stringify(T) : null;
+      var def = function (k) { return T[k] || P[k].join(','); };
+      var acc = rgb(c.accent_color, def('accent_color')), acc2 = rgb(c.secondary_color, def('secondary_color'));
+      var time = rgb(c.time_color, def('time_color'));
       var glow = clamp(num(c.glow) == null ? 0.5 : num(c.glow), 0, 1);
       var font = c.font === 'theme' ? 'var(--ha-font-family-body, var(--paper-font-body1_-_font-family, Roboto, sans-serif))'
         : c.font === 'custom' && c.font_family ? c.font_family + ', system-ui, sans-serif'
@@ -608,14 +630,16 @@
       var vars = {
         '--gcw-accent': acc, '--gcw-accent2': acc2, '--gcw-time': time,
         '--gcw-time2': mix(time, acc, 0.55), '--gcw-time3': mix(time, acc, mode === 'light' ? 0.35 : 0.12),
-        '--gcw-indoor': rgb(c.indoor_color, P.indoor_color.join(',')), '--gcw-text': rgb(c.text_color, P.text_color.join(',')),
-        '--gcw-ga': (glow * 0.72).toFixed(3), '--gcw-ga2': Math.min(1, glow * 1.7).toFixed(3), '--gcw-font': font, '--gcw-tw': c.font === 'space_grotesk' ? '300' : '200',
+        '--gcw-indoor': rgb(c.indoor_color, def('indoor_color')), '--gcw-text': rgb(c.text_color, def('text_color')),
+        '--gcw-ga': (glow * 0.72).toFixed(3), '--gcw-ga2': Math.min(1, glow * 1.7).toFixed(3), '--gcw-font': font, '--gcw-tw': num(c.time_weight) ? String(clamp(Math.round(num(c.time_weight) / 100) * 100, 100, 900)) : c.font === 'space_grotesk' ? '300' : '200',
+        '--gcw-ws': clamp(num(c.weather_scale) || 1, 0.5, 1.5).toFixed(3),
         '--gcw-radius': clamp(num(c.border_radius) == null ? 32 : num(c.border_radius), 0, 64) + 'px',
         '--gcw-minh': grid ? '0px' : clamp(num(c.min_height) || 0, 0, 2000) + 'px',
         '--gcw-bg': rgb(c.background_color, '0,0,0'), '--gcw-bga': c.background_color ? clamp(num(c.background_opacity) == null ? 0.18 : num(c.background_opacity), 0, 1) : 0
       };
       for (var k in vars) card.style.setProperty(k, vars[k]);
       card.classList.toggle('glass', c.glass !== false);
+      card.classList.toggle('still', c.colon_blink === false);
       card.classList.toggle('light', mode === 'light');
       card.classList.toggle('noweather', c.weather_source === 'none' && !c.indoor_temperature_entity);
       var act = this._actionOf('tap') || this._actionOf('hold') || this._actionOf('double_tap');
@@ -637,13 +661,15 @@
     _layoutNow() {
       var c = this._config, card = this._$('card'); if (!card) return;
       var w = card.clientWidth; if (!w) return;
+      // the theme is not always reachable when the card is first drawn: pick its colors up once it is
+      if (c.theme_colors === true && JSON.stringify(this._themeColors(card)) !== this._tc) { this._applyVars(); return; }
       var scale = clamp(num(c.text_scale) || 1, 0.5, 2);
       var s = clamp(0.35 + 0.65 * w / 800, 0.6, 1.3) * scale;
       if (Math.abs((this._s || 0) - s) > 0.005) { this._s = s; card.style.setProperty('--s', s.toFixed(3)); }
       // side by side when the greeting, the chips and the weather fit on one row, otherwise stacked
       card.classList.remove('narrow');
       var top = this._$('top'), tl = top.firstElementChild;
-      var stack = w < 420 * Math.max(1, scale) || tl.scrollWidth > tl.clientWidth + 1 || top.scrollWidth > top.clientWidth + 1;
+      var stack = tl.scrollWidth > tl.clientWidth + 1 || top.scrollWidth > top.clientWidth + 1;
       card.classList.toggle('narrow', stack);
       // a day needs room for "13° ▬ 23°": show only the days that fit
       var n = Math.max(1, Math.min(c.forecast_days, Math.floor((w - 56 * s) / (98 * s))));
@@ -936,6 +962,8 @@
       show_forecast: 'Show the next days', forecast_days: 'Number of days',
       time_format: 'Time format', tf_auto: 'Automatic (from your profile)', tf_24: '24 hours', tf_12: '12 hours (AM / PM)',
       show_greeting: 'Show greeting', show_date: 'Show date', show_seconds_bar: 'Show seconds bar', clock_max_size: 'Maximum clock size',
+      colon_blink: 'Blinking colon',
+      time_weight: 'Clock thickness', time_weight_h: 'Font weight of the digits, from 100 (thin) to 900 (bold). Empty: the font\u2019s default.',
       calendar_entity: 'Calendar (e.g. waste collection)', calendar_show_tomorrow: 'Also show tomorrow', calendar_max_chips: 'Maximum events shown',
       calendar_default_icon: 'Icon for other events', calendar_default_color: 'Color for other events',
       s_types: 'Event types', types_h: 'Events whose title contains the text get their own label, icon and color.',
@@ -944,8 +972,10 @@
       appearance: 'Style', ap_auto: 'Automatic (follows the theme)', ap_dark: 'Dark', ap_light: 'Light',
       font: 'Font', f_space: 'Space Grotesk (from Google Fonts)', f_theme: 'Theme font', f_custom: 'Custom font', font_family: 'Custom font family',
       text_scale: 'Text size', text_scale_h: 'Larger values make the card easier to read from a distance.', min_height: 'Minimum height',
+      weather_scale: 'Weather size', weather_scale_h: 'Size of the temperatures and weather icons at the top, next to the text size.',
       glass: 'Glass effect', glow: 'Glow intensity', border_radius: 'Corner radius',
       accent_color: 'Accent color', secondary_color: 'Secondary color', time_color: 'Clock color', indoor_color: 'Indoor icon color', text_color: 'Text color',
+      theme_colors: 'Colors from the theme', theme_colors_h: 'Uses the primary color and the text color of your theme. Colors set below still win.',
       background_color: 'Background tint', background_opacity: 'Tint strength', reset_colors: 'Reset colors',
       tap_action: 'Tap action', hold_action: 'Hold action', double_tap_action: 'Double tap action'
     },
@@ -962,6 +992,8 @@
       show_forecast: 'Mostra i prossimi giorni', forecast_days: 'Numero di giorni',
       time_format: 'Formato dell’ora', tf_auto: 'Automatico (dal tuo profilo)', tf_24: '24 ore', tf_12: '12 ore (AM / PM)',
       show_greeting: 'Mostra il saluto', show_date: 'Mostra la data', show_seconds_bar: 'Mostra la barra dei secondi', clock_max_size: 'Grandezza massima dell’ora',
+      colon_blink: 'Due punti lampeggianti',
+      time_weight: 'Spessore dell’ora', time_weight_h: 'Peso del carattere delle cifre, da 100 (sottile) a 900 (grassetto). Se vuoto: quello del carattere.',
       calendar_entity: 'Calendario (es. raccolta differenziata)', calendar_show_tomorrow: 'Mostra anche domani', calendar_max_chips: 'Numero massimo di eventi',
       calendar_default_icon: 'Icona per gli altri eventi', calendar_default_color: 'Colore per gli altri eventi',
       s_types: 'Tipi di evento', types_h: 'Gli eventi il cui titolo contiene il testo indicato prendono nome, icona e colore propri.',
@@ -970,8 +1002,10 @@
       appearance: 'Stile', ap_auto: 'Automatico (segue il tema)', ap_dark: 'Scuro', ap_light: 'Chiaro',
       font: 'Carattere', f_space: 'Space Grotesk (da Google Fonts)', f_theme: 'Carattere del tema', f_custom: 'Carattere personalizzato', font_family: 'Nome del carattere',
       text_scale: 'Grandezza dei testi', text_scale_h: 'Valori più alti rendono la card leggibile anche da lontano.', min_height: 'Altezza minima',
+      weather_scale: 'Grandezza del meteo', weather_scale_h: 'Grandezza delle temperature e delle icone in alto, oltre alla grandezza dei testi.',
       glass: 'Effetto vetro', glow: 'Intensità del bagliore', border_radius: 'Raggio degli angoli',
       accent_color: 'Colore principale', secondary_color: 'Colore secondario', time_color: 'Colore dell’ora', indoor_color: 'Colore dell’icona casa', text_color: 'Colore dei testi',
+      theme_colors: 'Colori del tema', theme_colors_h: 'Usa il colore principale e il colore dei testi del tema. I colori scelti qui sotto hanno la precedenza.',
       background_color: 'Tinta dello sfondo', background_opacity: 'Intensità della tinta', reset_colors: 'Ripristina i colori',
       tap_action: 'Azione al tocco', hold_action: 'Azione tenendo premuto', double_tap_action: 'Azione al doppio tocco'
     }
@@ -1067,9 +1101,11 @@
         { type: 'grid', name: '', schema: [
           { name: 'show_greeting', selector: { boolean: {} } },
           { name: 'show_date', selector: { boolean: {} } },
-          { name: 'show_seconds_bar', selector: { boolean: {} } }
+          { name: 'show_seconds_bar', selector: { boolean: {} } },
+          { name: 'colon_blink', selector: { boolean: {} } }
         ] },
-        { name: 'clock_max_size', selector: { number: { min: 60, max: 600, step: 10, mode: 'slider', unit_of_measurement: 'px' } } }
+        { name: 'clock_max_size', selector: { number: { min: 60, max: 600, step: 10, mode: 'slider', unit_of_measurement: 'px' } } },
+        { name: 'time_weight', selector: { number: { min: 100, max: 900, step: 100, mode: 'slider' } } }
       ];
 
       var calendar = [{ name: 'calendar_entity', selector: { entity: { filter: { domain: 'calendar' } } } }];
@@ -1090,6 +1126,7 @@
       ];
       if (c.font === 'custom') look.push({ name: 'font_family', selector: { text: {} } });
       look.push({ name: 'text_scale', selector: { number: { min: 0.6, max: 1.8, step: 0.05, mode: 'slider' } } });
+      look.push({ name: 'weather_scale', selector: { number: { min: 0.5, max: 1.5, step: 0.05, mode: 'slider' } } });
       look.push({ name: 'min_height', selector: { number: { min: 200, max: 1200, step: 10, mode: 'slider', unit_of_measurement: 'px' } } });
       look.push({ type: 'grid', name: '', schema: [
         { name: 'glass', selector: { boolean: {} } },
@@ -1097,7 +1134,7 @@
       ] });
       look.push({ name: 'border_radius', selector: { number: { min: 0, max: 64, step: 1, mode: 'slider', unit_of_measurement: 'px' } } });
 
-      var colors = [{ type: 'grid', name: '', schema: [
+      var colors = [{ name: 'theme_colors', selector: { boolean: {} } }, { type: 'grid', name: '', schema: [
         { name: 'accent_color', selector: { color_rgb: {} } },
         { name: 'secondary_color', selector: { color_rgb: {} } },
         { name: 'time_color', selector: { color_rgb: {} } },
